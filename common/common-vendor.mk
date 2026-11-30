@@ -5,6 +5,7 @@ PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH)
 
 PRODUCT_PACKAGES += \
+    FDroid \
     GooglePartnerSetup \
     GoogleServicesFramework \
     allowed_apex_com.google.android.gmssystem.xml \

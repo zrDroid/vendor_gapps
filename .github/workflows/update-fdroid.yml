@@ -1,0 +1,58 @@
+name: Update F-Droid
+on:
+  push:
+    branches: [feature/fdroid]
+  schedule:
+    - cron: '21 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: fdroid-update-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/cinnamonbun' || github.ref == 'refs/heads/feature/fdroid'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Locate Android build tools
+        run: |
+          tools="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
+          test -x "$tools/apksigner"
+          test -x "$tools/aapt2"
+          echo "$tools" >> "$GITHUB_PATH"
+      - name: Fetch and verify recommended F-Droid release
+        run: python3 cicd/update-fdroid.py
+      - name: Regenerate build definitions
+        run: python3 setup-makefiles.py
+      - name: Commit initial APK or open update PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add common/proprietary/product/app/FDroid/FDroid.apk cicd/fdroid-release.json common/Android.bp common/common-vendor.mk
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          version=$(python3 -c 'import json; print(json.load(open("cicd/fdroid-release.json"))["versionCode"])')
+          if [ "$GITHUB_REF_NAME" = feature/fdroid ]; then
+            git commit -m "gapps: vendor verified F-Droid $version"
+            git push origin HEAD:feature/fdroid
+          else
+            branch="update/fdroid-$version"
+            if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
+              echo "Update branch already exists: $branch"
+              if [ "$(gh pr list --head "$branch" --base cinnamonbun --state open --json number --jq length)" = 0 ]; then
+                gh pr create --head "$branch" --base cinnamonbun --title "F-Droid: update to $version" --body "Official recommended release; APK signature and package identity verified."
+              fi
+              exit 0
+            fi
+            git switch -c "$branch"
+            git commit -m "gapps: update F-Droid to $version"
+            git push origin "$branch"
+            gh pr create --head "$branch" --base cinnamonbun --title "F-Droid: update to $version" --body "Official recommended release; APK signature and package identity verified."
+          fi
