@@ -1,3 +1,5 @@
+product/app/FDroid/FDroid.apk;PRESIGNED
+
 product/priv-app/GooglePartnerSetup/GooglePartnerSetup.apk;PRESIGNED
 
 
