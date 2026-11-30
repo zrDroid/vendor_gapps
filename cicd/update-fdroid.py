@@ -22,8 +22,8 @@ def verify(path):
     certs = subprocess.check_output(
         ["apksigner", "verify", "--print-certs", str(path)], text=True
     )
-    signers = re.findall(r"^Signer #\d+ certificate SHA-256 digest:\s*([0-9a-fA-F:]+)\s*$", certs, re.M)
-    if [s.replace(":", "").lower() for s in signers] != [SIGNER]:
+    signers = re.findall(r"^(?:Signer #\d+|V\d+(?:\.\d+)? Signer(?: #\d+)?:) certificate SHA-256 digest:\s*([0-9a-fA-F:]+)[ \t]*$", certs, re.M)
+    if not signers or {s.replace(":", "").lower() for s in signers} != {SIGNER}:
         raise ValueError(f"Unexpected F-Droid APK signer; apksigner output:\n{certs}")
     badging = subprocess.check_output(["aapt2", "dump", "badging", str(path)], text=True)
     match = re.search(r"^package: name='([^']+)' versionCode='(\d+)' versionName='([^']*)'", badging, re.M)
