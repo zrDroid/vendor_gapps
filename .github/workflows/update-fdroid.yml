@@ -28,6 +28,8 @@ jobs:
           echo "$tools" >> "$GITHUB_PATH"
       - name: Fetch and verify recommended F-Droid release
         run: python3 cicd/update-fdroid.py
+      - name: Verify bundled F-Droid APK and metadata (offline)
+        run: python3 cicd/update-fdroid.py --check
       - name: Regenerate build definitions
         run: python3 setup-makefiles.py
       - name: Commit initial APK or open update PR

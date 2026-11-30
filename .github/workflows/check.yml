@@ -16,6 +16,19 @@ jobs:
 
       - uses: actions/checkout@v6
 
+      - name: Locate Android build tools
+        run: |
+          tools="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
+          test -x "$tools/apksigner"
+          test -x "$tools/aapt2"
+          echo "$tools" >> "$GITHUB_PATH"
+
+      - name: Verify bundled F-Droid APK and metadata (offline)
+        run: python3 cicd/update-fdroid.py --check
+
+      - name: Test F-Droid updater
+        run: python3 -m unittest discover -s cicd -p 'test_update_fdroid.py'
+
       - name: Verify generated build files
         run: |
           python3 setup-makefiles.py
