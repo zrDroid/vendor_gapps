@@ -55,6 +55,14 @@ android_app_import {
 }
 
 prebuilt_etc {
+    name: "additional_repos.json",
+    src: "proprietary/product/etc/org.fdroid.fdroid/additional_repos.json",
+    relative_install_path: "org.fdroid.fdroid",
+    filename_from_src: true,
+    product_specific: true,
+}
+
+prebuilt_etc {
     name: "allowed_apex_com.google.android.gmssystem.xml",
     src: "proprietary/product/etc/sysconfig/allowed_apex_com.google.android.gmssystem.xml",
     relative_install_path: "sysconfig",

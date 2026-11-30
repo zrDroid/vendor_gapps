@@ -4,6 +4,7 @@ product/priv-app/GooglePartnerSetup/GooglePartnerSetup.apk;PRESIGNED
 
 
 product/etc/default-permissions/default-permissions-google.xml
+product/etc/org.fdroid.fdroid/additional_repos.json
 
 product/etc/permissions/privapp-permissions-google-product.xml
 
