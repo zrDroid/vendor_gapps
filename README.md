@@ -1,25 +1,17 @@
 # vendor_gapps
 
-**GApps for android devices**
+**Minimal GApps for inline Android ROM builds (ARM and ARM64).**
 
-Build standalone zips
--------------------
-
-You can compile your GApps package with GNU make
-
-_make distclean_
-- Remove output directory
-
-_make gapps_arm_
-- compile signed flashable GApps for arm
-
-_make gapps_arm64_
-- compile signed flashable GApps for arm64
+This fork does not build standalone recovery-flashable GApps ZIPs.
 
 Build inline with Android
 -------------------
-1. Sync this repo to `$GAPPS_PATH` where `$GAPPS_PATH` is the path to this repo
-2. Include `$GAPPS_PATH/$ARCH/$ARCH-vendor.mk` where `$ARCH` is arm, or arm64 depending on the device's architecture
+1. Sync this repo to `vendor/gapps` in the Android source tree.
+2. Inherit `vendor/gapps/$ARCH/$ARCH-vendor.mk` from the product makefile, where `$ARCH` is `arm` or `arm64`.
+
+Maintenance
+-----------
+After editing the proprietary file lists, run `python3 setup-makefiles.py` from the repository root and commit the regenerated Android.bp and vendor makefiles. Keep `split.sh` for large prebuilts: the generator reconstructs split APK/APEX blobs during inline builds. CI checks generated files and privileged permission coverage; full ROM builds are tested separately.
 
 Minimal package profile
 -----------------------

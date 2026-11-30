@@ -22,25 +22,3 @@ jobs:
           git diff --exit-code -- arm arm64 common
 
       - run: ./cicd/verify-permissions.py
-
-      - run: make gapps_arm gapps_arm64
-
-      - uses: actions/upload-artifact@v7
-        with:
-          path: out/*-arm-*.zip
-          archive: false
-
-      - uses: actions/upload-artifact@v7
-        with:
-          path: out/*-arm-*.zip.sha256sum
-          archive: false
-
-      - uses: actions/upload-artifact@v7
-        with:
-          path: out/*-arm64-*.zip
-          archive: false
-
-      - uses: actions/upload-artifact@v7
-        with:
-          path: out/*-arm64-*.zip.sha256sum
-          archive: false
