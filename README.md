@@ -21,18 +21,16 @@ Build inline with Android
 1. Sync this repo to `$GAPPS_PATH` where `$GAPPS_PATH` is the path to this repo
 2. Include `$GAPPS_PATH/$ARCH/$ARCH-vendor.mk` where `$ARCH` is arm, or arm64 depending on the device's architecture
 
+Minimal package profile
+-----------------------
+This fork retains Google Play Services, Play Store, Services Framework, Partner Setup, SetupWizard, Family Link and Digital Wellbeing (subject to existing low-resource device rules). It omits Google Search/Assistant, Feedback, Exchange, Speech Services, TalkBack, Google Restore, Google calendar/contact sync, the Google Dialer support library and Android Auto stub. Google account sign-in is retained; built-in contact/calendar sync, migration, voice search and the removed accessibility service are not provided. Google Dialer Play Store eligibility may be affected. AOSP alternatives or user-installed applications may provide some of these functions.
+
 Explanation of pinned blobs
 -------------------
 NOTE: All arch specific blobs not specifically explained here are pinned for the sake of being able to extract independently of the architecture of the source device.
 
 AndroidMigratePrebuilt.apk
 - This is from a marlin factory image to avoid crashes with the one found in the walleye factory images.
-
-GoogleCalendarSyncAdapter.apk
-- This is no longer included in Google system images and is required for syncing Google Calendar accounts with AOSP Calendar.
-
-PrebuiltExchange3Google.apk
-- This is no longer included in Google system images and is required for using Exchange accounts in the Gmail app.
 
 PrebuiltGmsCore.apk
 - This is a nodpi apk so that it works properly on all devices and updates to the appropriate one. This is generally from APKMirror and is not usually updated between major version updates.

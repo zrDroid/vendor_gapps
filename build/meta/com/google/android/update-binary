@@ -106,12 +106,6 @@ compute_apps_size() {
 
 remove_big_optional_apps() {
   ui_print "Low resource device detected, removing large extras"
-  rm -rf product/app/GoogleTTS
-  rm -rf product/app/SpeechServicesByGoogle
-  rm -rf product/app/talkback
-  rm -rf product/priv-app/GoogleRestore
-  rm -rf product/priv-app/Velvet
-  rm -rf product/priv-app/VelvetTitan
   rm -rf product/priv-app/Wellbeing
   rm -rf system_ext/priv-app/SetupWizard
 }
@@ -243,15 +237,6 @@ fi
 STORAGE_BUFFER=10240
 
 cd system
-
-# Detect tangorpro
-DEVICE=$(getprop ro.build.product)
-if [ "$DEVICE" == "tangorpro" ]; then
-  ui_print "Detected tangorpro device. Deleting normal Velvet app"
-  rm -rf product/priv-app/Velvet
-else
-  rm -rf product/priv-app/VelvetTitan
-fi
 
 compute_apps_size
 
