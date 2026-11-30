@@ -16,6 +16,11 @@ jobs:
 
       - uses: actions/checkout@v6
 
+      - name: Verify generated build files
+        run: |
+          python3 setup-makefiles.py
+          git diff --exit-code -- arm arm64 common
+
       - run: ./cicd/verify-permissions.py
 
       - run: make gapps_arm gapps_arm64
