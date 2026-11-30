@@ -8,6 +8,7 @@ PRODUCT_PACKAGES += \
     FDroid \
     GooglePartnerSetup \
     GoogleServicesFramework \
+    additional_repos.json \
     allowed_apex_com.google.android.gmssystem.xml \
     default-permissions-google.xml \
     gms_fsverity_cert.der \
