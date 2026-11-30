@@ -22,9 +22,9 @@ def verify(path):
     certs = subprocess.check_output(
         ["apksigner", "verify", "--print-certs", str(path)], text=True
     )
-    signers = re.findall(r"^Signer #\d+ certificate SHA-256 digest: ([0-9a-fA-F]+)$", certs, re.M)
-    if [s.lower() for s in signers] != [SIGNER]:
-        raise ValueError("Unexpected F-Droid APK signer")
+    signers = re.findall(r"^Signer #\d+ certificate SHA-256 digest:\s*([0-9a-fA-F:]+)\s*$", certs, re.M)
+    if [s.replace(":", "").lower() for s in signers] != [SIGNER]:
+        raise ValueError(f"Unexpected F-Droid APK signer; apksigner output:\n{certs}")
     badging = subprocess.check_output(["aapt2", "dump", "badging", str(path)], text=True)
     match = re.search(r"^package: name='([^']+)' versionCode='(\d+)' versionName='([^']*)'", badging, re.M)
     if not match or match[1] != APP:
@@ -42,6 +42,7 @@ def main():
             print(f"Already at {current}; recommended {version}; no downgrade")
             return
     url = f"https://f-droid.org/repo/{APP}_{version}.apk"
+    print(f"Downloading official recommended version {version}: {url}", flush=True)
     APK.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=APK.parent) as tmp:
         path = Path(tmp) / "FDroid.apk"
