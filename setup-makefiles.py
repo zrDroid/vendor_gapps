@@ -103,7 +103,7 @@ class android_app_import(SoongPrebuilt):
             "name": self.name,
             "owner": "gapps",
             "apk": self.src,
-            "overrides": [self._flag("OVERRIDES")],
+            "overrides": (self._flag("OVERRIDES") or "").split(","),
             "preprocessed": True,
             "presigned": True,
             "dex_preopt": {
