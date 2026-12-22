@@ -41,7 +41,7 @@ android_app_import {
     name: "SetupWizard",
     owner: "gapps",
     apk: "proprietary/system_ext/priv-app/SetupWizard/SetupWizard.apk",
-    overrides: ["Provision"],
+    overrides: ["Provision", "LineageSetupWizard"],
     preprocessed: true,
     presigned: true,
     dex_preopt: {

@@ -28,7 +28,7 @@ PrebuiltGmsCore.apk
 - This is a nodpi apk so that it works properly on all devices and updates to the appropriate one. This is generally from APKMirror and is not usually updated between major version updates.
 
 SetupWizard.apk
-- This is a non-pixel SetupWizard for better UX and less pixel-specific references.
+- This is a non-pixel SetupWizard for better UX and less pixel-specific references. Google SetupWizard is the common default for our ARM64 devices using this GApps package. It overrides both AOSP Provision and LineageSetupWizard (including on crDroid), so only the Google setup flow is installed. The ARM configuration remains unchanged.
 
 default-permissions.xml and privapp-permissions-google.xml
 - These do not always contain all the necessary permissions for apks which are not from the corresponding factory image, so they must be modified to avoid permission related crashes.
