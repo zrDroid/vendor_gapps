@@ -37,20 +37,6 @@ android_app_import {
     product_specific: true,
 }
 
-android_app_import {
-    name: "SetupWizard",
-    owner: "gapps",
-    apk: "proprietary/system_ext/priv-app/SetupWizard/SetupWizard.apk",
-    overrides: ["Provision", "LineageSetupWizard"],
-    preprocessed: true,
-    presigned: true,
-    dex_preopt: {
-        enabled: false,
-    },
-    privileged: true,
-    system_ext_specific: true,
-}
-
 genrule {
     name: "com.google.android.gmssystem.prodvic.apex-genrule",
     out: ["com.google.android.gmssystem.prodvic.apex"],

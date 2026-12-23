@@ -64,10 +64,8 @@
     <allow-in-power-save package="com.google.android.ims" />
     <allow-in-data-usage-save package="com.google.android.ims" />
 
-    <!-- Allow SetupWizard keeping at unrestricted mode of Battery usage. -->
-    <bg-restriction-exemption package="com.google.android.setupwizard"/>
+    <!-- Allow automotive templates host unrestricted battery usage. -->
     <bg-restriction-exemption package="com.google.android.apps.automotive.templates.host"/>
-    <bg-restriction-exemption package="com.google.android.apps.setupwizard.searchselector"/>
 
     <!-- These Google applications all handle URLs to their websites by default -->
 
