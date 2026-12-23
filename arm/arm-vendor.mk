@@ -9,9 +9,4 @@ PRODUCT_PACKAGES += \
     Phonesky \
     com.google.android.gmssystem.prodvic
 
-ifeq ($(TARGET_IS_GROUPER),)
-PRODUCT_PACKAGES += \
-    SetupWizard
-endif
-
 $(call inherit-product, vendor/gapps/common/common-vendor.mk)

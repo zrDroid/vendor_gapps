@@ -15,7 +15,7 @@ After editing the proprietary file lists, run `python3 setup-makefiles.py` from 
 
 Minimal package profile
 -----------------------
-This fork retains Google Play Services, Play Store, Services Framework, Partner Setup, SetupWizard, Family Link and Digital Wellbeing (subject to existing low-resource device rules). It omits Google Search/Assistant, Feedback, Exchange, Speech Services, TalkBack, Google Restore, Google calendar/contact sync, the Google Dialer support library and Android Auto stub. Google account sign-in is retained; built-in contact/calendar sync, migration, voice search and the removed accessibility service are not provided. Google Dialer Play Store eligibility may be affected. AOSP alternatives or user-installed applications may provide some of these functions.
+This fork retains Google Play Services, Play Store, Services Framework, Partner Setup, Family Link and Digital Wellbeing (subject to existing low-resource device rules). It omits Google SetupWizard, Google Search/Assistant, Feedback, Exchange, Speech Services, TalkBack, Google Restore, Google calendar/contact sync, the Google Dialer support library and Android Auto stub. Google account sign-in is retained; built-in contact/calendar sync, migration, voice search and the removed accessibility service are not provided. Google Dialer Play Store eligibility may be affected. AOSP alternatives or user-installed applications may provide some of these functions.
 
 Explanation of pinned blobs
 -------------------
@@ -27,8 +27,8 @@ AndroidMigratePrebuilt.apk
 PrebuiltGmsCore.apk
 - This is a nodpi apk so that it works properly on all devices and updates to the appropriate one. This is generally from APKMirror and is not usually updated between major version updates.
 
-SetupWizard.apk
-- This is a non-pixel SetupWizard for better UX and less pixel-specific references. Google SetupWizard is the common default for our ARM64 devices using this GApps package. It overrides both AOSP Provision and LineageSetupWizard (including on crDroid), so only the Google setup flow is installed. The ARM configuration remains unchanged.
+Setup flow
+- Google SetupWizard is not shipped for ARM or ARM64. The ROM supplies its own setup wizard (LineageSetupWizard on crDroid and LineageOS).
 
 default-permissions.xml and privapp-permissions-google.xml
 - These do not always contain all the necessary permissions for apks which are not from the corresponding factory image, so they must be modified to avoid permission related crashes.

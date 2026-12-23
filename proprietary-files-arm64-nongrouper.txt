@@ -1,1 +1,0 @@
-system_ext/priv-app/SetupWizard/SetupWizard.apk;OVERRIDES=Provision,LineageSetupWizard;PRESIGNED
