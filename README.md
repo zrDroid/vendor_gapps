@@ -9,6 +9,18 @@ Build inline with Android
 1. Sync this repo to `vendor/gapps` in the Android source tree.
 2. Inherit `vendor/gapps/$ARCH/$ARCH-vendor.mk` from the product makefile, where `$ARCH` is `arm` or `arm64`.
 
+crDroid integration
+-------------------
+Use the unmodified crDroid 17.0 `vendor/addons` source at commit
+`66876255a06dfc66c8f210f1e869514c6c9056b1` or later with the same
+Google sysconfig and certificate ownership. It installs
+`product/etc/sysconfig/google-addons.xml` and
+`product/etc/security/fsverity/gms_fsverity_cert.der`.
+This GApps fork provides only its additional Google sysconfig rules in
+`google.xml`; the shared font fs-verity certificate is supplied by the ROM.
+Do not use the older zrDroid addons fork with its WITH_GMS guards, which
+would omit both shared files. Other ROMs must provide equivalent files.
+
 Maintenance
 -----------
 After editing the proprietary file lists, run `python3 setup-makefiles.py` from the repository root and commit the regenerated Android.bp and vendor makefiles. Keep `split.sh` for large prebuilts: the generator reconstructs split APK/APEX blobs during inline builds. CI checks generated files and privileged permission coverage; full ROM builds are tested separately.

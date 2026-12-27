@@ -8,8 +8,6 @@ product/etc/org.fdroid.fdroid/additional_repos.json
 
 product/etc/permissions/privapp-permissions-google-product.xml
 
-product/etc/security/fsverity/gms_fsverity_cert.der
-
 product/etc/sysconfig/allowed_apex_com.google.android.gmssystem.xml
 product/etc/sysconfig/google.xml
 system/etc/sysconfig/google-hiddenapi-package-allowlist.xml:product/etc/sysconfig/google-hiddenapi-package-allowlist.xml

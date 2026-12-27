@@ -11,7 +11,6 @@ PRODUCT_PACKAGES += \
     additional_repos.json \
     allowed_apex_com.google.android.gmssystem.xml \
     default-permissions-google.xml \
-    gms_fsverity_cert.der \
     google-hiddenapi-package-allowlist.xml \
     google.xml \
     privapp-permissions-google-product.xml \
