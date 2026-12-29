@@ -1,50 +1,71 @@
-# vendor_gapps
+# zrDroid minimal GApps for crDroid 17.0
 
-**GApps for android devices**
+This is an **inline ROM profile**, based directly on vendor_gapps 17.0
+(`68db0aa20f6f5304f1c0689f447a9f76842f9f5d`). It expects the original
+crDroid 17.0 manifest, vendor/addons, native LineageSetupWizard and the
+existing zrDroid buildbot. It is not a self-contained recovery ZIP for
+unrelated ROMs; standalone build infrastructure is left unchanged.
 
-Build standalone zips
--------------------
+## Package selection (ARM and ARM64)
 
-You can compile your GApps package with GNU make
+| Module | Package | Version |
+| --- | --- | --- |
+| PrebuiltGmsCoreVic (inside com.google.android.gmssystem.prodvic APEX) | com.google.android.gms | 26.11.36 (ARM 260300; ARM64 260400) |
+| Phonesky | com.android.vending | 51.8.09-29 |
+| GoogleServicesFramework | com.google.android.gsf | 17-15555506 |
+| GooglePartnerSetup | com.google.android.partnersetup | 100.874117303 |
+| FamilyLinkParentalControls | com.google.android.gms.supervision | 1.0.881395152.phone |
+| Wellbeing | com.google.android.apps.wellbeing | 1.43.912539612 |
+| AndroidAutoStub | com.google.android.projection.gearhead | 1.2.566220-stub |
+| FDroid | org.fdroid.fdroid | 2.0.3 (2000053) |
 
-_make distclean_
-- Remove output directory
+All selected Google binaries and their split parts are unchanged from the
+17.0 base. The Android Auto stub is not the full Android Auto application;
+its normal Play Store update path remains available. Google Calendar and
+Contacts Sync Adapters, Speech Services, TalkBack, Google Restore,
+Google SetupWizard, Velvet/VelvetTitan, Feedback and Exchange are excluded.
+The native ROM keyboard, Dialer, Contacts, EmergencyInfo and setup wizard
+are not replaced.
 
-_make gapps_arm_
-- compile signed flashable GApps for arm
+## ROM integration
 
-_make gapps_arm64_
-- compile signed flashable GApps for arm64
+The crDroid manifest's `vendor/lineage/config/partner_gms.mk` uses
+`WITH_GMS=true` to inherit `vendor/partner_gms/products/gms.mk`. The
+existing zrDroid buildbot generates that adapter for the ARM64 makefile.
+ARM remains available through `vendor/gapps/arm/arm-vendor.mk` and ARM64
+through `vendor/gapps/arm64/arm64-vendor.mk`. Neither the builder nor the
+device trees need changes. Do not separately inherit GApps in device trees.
+Generate the three sets of BP and Makefiles with `python3 setup-makefiles.py`
+after editing proprietary-file lists.
 
-Build inline with Android
--------------------
-1. Sync this repo to `$GAPPS_PATH` where `$GAPPS_PATH` is the path to this repo
-2. Include `$GAPPS_PATH/$ARCH/$ARCH-vendor.mk` where `$ARCH` is arm, or arm64 depending on the device's architecture
+## F-Droid
 
-Explanation of pinned blobs
--------------------
-NOTE: All arch specific blobs not specifically explained here are pinned for the sake of being able to extract independently of the architecture of the source device.
+The [official recommended release](https://f-droid.org/packages/org.fdroid.fdroid/)
+was 2.0.3 on 2026-12-29 (2.1.0-alpha1 is not the recommended release).
+The previously reviewed, unchanged, signed APK is included as a regular
+product app; both armeabi-v7a and arm64-v8a are present. No privileged
+extension, modified APK, special grants or downloads during ROM builds.
+APK distribution and provenance: official F-Droid client under GPL-3.0-or-later,
+[source](https://gitlab.com/fdroid/fdroidclient) available upstream.
+APK SHA-256 and signer are recorded in `cicd/fdroid-release.json`;
+verified with apksigner and aapt2. APK source is the official repository.
 
-AndroidMigratePrebuilt.apk
-- This is from a marlin factory image to avoid crashes with the one found in the walleye factory images.
+IzzyOnDroid is enabled via the native F-Droid 2.x
+`product/etc/org.fdroid.fdroid/additional_repos.json` entry; the official
+F-Droid repository stays enabled. The included DER certificate SHA-256 is
+`3bf0d6abfeae2f401707b6d966be743bf0eee49c2561b9ba39073711f628937a`
+([repository information](https://apt.izzysoft.de/fdroid/index/info)).
+No extra package is necessary. Existing installations may retain their
+own repository preferences. A user can disable IzzyOnDroid in F-Droid.
 
-GoogleCalendarSyncAdapter.apk
-- This is no longer included in Google system images and is required for syncing Google Calendar accounts with AOSP Calendar.
+## crDroid compatibility
 
-PrebuiltExchange3Google.apk
-- This is no longer included in Google system images and is required for using Exchange accounts in the Gmail app.
-
-PrebuiltGmsCore.apk
-- This is a nodpi apk so that it works properly on all devices and updates to the appropriate one. This is generally from APKMirror and is not usually updated between major version updates.
-
-SetupWizard.apk
-- This is a non-pixel SetupWizard for better UX and less pixel-specific references.
-
-default-permissions.xml and privapp-permissions-google.xml
-- These do not always contain all the necessary permissions for apks which are not from the corresponding factory image, so they must be modified to avoid permission related crashes.
-
-libjni_latinimegoogle.so
-- This lib is no longer included in Google system images and is required for swype typing with AOSP LatinIME.
+See [component audit](docs/crdroid-17.0-component-audit.md) for the actual
+manifest sources, retained/removed configurations, permission evidence
+and remaining device acceptance. No ROM build or runtime acceptance was
+performed for this draft. Native Google sign-in, Family Link supervision,
+Wellbeing, Android Auto, passkeys, Fast Pair and first-run F-Droid
+configuration require device testing before release.
 
 Thanks and Credits
 -------------------
