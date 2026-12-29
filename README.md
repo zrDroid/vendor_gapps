@@ -3,8 +3,8 @@
 This is an **inline ROM profile**, based directly on vendor_gapps 17.0
 (`68db0aa20f6f5304f1c0689f447a9f76842f9f5d`). It expects the original
 crDroid 17.0 manifest, vendor/addons, native LineageSetupWizard and the
-existing zrDroid buildbot. It is not a self-contained recovery ZIP for
-unrelated ROMs; standalone build infrastructure is left unchanged.
+existing zrDroid buildbot. This repository supports **inline ROM integration only**.
+Standalone flashable GApps ZIPs, recovery installation scripts and their build/CI tooling are not provided.
 
 ## Package selection (ARM and ARM64)
 
@@ -62,13 +62,17 @@ own repository preferences. A user can disable IzzyOnDroid in F-Droid.
 
 See [component audit](docs/crdroid-17.0-component-audit.md) for the actual
 manifest sources, retained/removed configurations, permission evidence
-and remaining device acceptance. No ROM build or runtime acceptance was
-performed for this draft. Native Google sign-in, Family Link supervision,
+and remaining device acceptance of the minimal GApps profile. No ROM build or runtime acceptance was
+performed during that review. Native Google sign-in, Family Link supervision,
 Wellbeing, Android Auto, passkeys, Fast Pair and first-run F-Droid
 configuration require device testing before release.
 
 Thanks and Credits
 -------------------
+
+Historical standalone tooling and verification credits are retained below.
+The removed permission-check script was copyright (C) 2021 Paul Keith
+(javelinanddart), GPL-2.0-only; its original source and notices remain in Git history.
 
 aleasto
 - Install scripts for 11 with dedicated partitions support
