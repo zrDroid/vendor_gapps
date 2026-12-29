@@ -41,19 +41,6 @@ android_app_import {
     system_ext_specific: true,
 }
 
-android_app_import {
-    name: "Wellbeing",
-    owner: "gapps",
-    apk: "proprietary/product/priv-app/Wellbeing/Wellbeing.apk",
-    preprocessed: true,
-    presigned: true,
-    dex_preopt: {
-        enabled: false,
-    },
-    privileged: true,
-    product_specific: true,
-}
-
 prebuilt_etc {
     name: "additional_repos.json",
     src: "proprietary/product/etc/org.fdroid.fdroid/additional_repos.json",
@@ -121,14 +108,6 @@ prebuilt_etc {
 prebuilt_etc {
     name: "sysconfig-mtg.xml",
     src: "proprietary/product/etc/sysconfig/sysconfig-mtg.xml",
-    relative_install_path: "sysconfig",
-    filename_from_src: true,
-    product_specific: true,
-}
-
-prebuilt_etc {
-    name: "wellbeing.xml",
-    src: "proprietary/product/etc/sysconfig/wellbeing.xml",
     relative_install_path: "sysconfig",
     filename_from_src: true,
     product_specific: true,

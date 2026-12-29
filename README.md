@@ -7,11 +7,11 @@ This fork does not build standalone recovery-flashable GApps ZIPs.
 Build inline with Android
 -------------------
 1. Sync this repo to `vendor/gapps` in the Android source tree.
-2. Inherit `vendor/gapps/$ARCH/$ARCH-vendor.mk` from the product makefile, where `$ARCH` is `arm` or `arm64`.
+2. Select the matching `vendor/gapps/$ARCH/$ARCH-vendor.mk` (`arm` or `arm64`) through the ROM’s existing conditional GApps adapter. zrDroid’s crDroid buildbot generates `vendor/partner_gms/products/gms.mk` only when `WITH_GMS=true` (currently it selects the ARM64 definition); do not add a direct device-tree inherit. The ARM definition is retained and independently generated.
 
 crDroid integration
 -------------------
-Use the unmodified crDroid 17.0 `vendor/addons` source at commit
+Use the unmodified crDroid 17.0 `vendor/addons` branch; checked at commit
 `66876255a06dfc66c8f210f1e869514c6c9056b1` or later with the same
 Google sysconfig and certificate ownership. It installs
 `product/etc/sysconfig/google-addons.xml` and
@@ -27,14 +27,11 @@ After editing the proprietary file lists, run `python3 setup-makefiles.py` from 
 
 Minimal package profile
 -----------------------
-This fork retains Google Play Services, Play Store, Services Framework, Partner Setup, Family Link and Digital Wellbeing (subject to existing low-resource device rules). It omits Google SetupWizard, Google Search/Assistant, Feedback, Exchange, Speech Services, TalkBack, Google Restore, Google calendar/contact sync, the Google Dialer support library and Android Auto stub. Google account sign-in is retained; built-in contact/calendar sync, migration, voice search and the removed accessibility service are not provided. Google Dialer Play Store eligibility may be affected. AOSP alternatives or user-installed applications may provide some of these functions.
+This fork retains Google Play Services (APEX), Play Store, Services Framework, Partner Setup, Family Link and the official F-Droid client with the enabled, certificate-pinned IzzyOnDroid repository. Both architecture variants select the same functional package set. Digital Wellbeing is a separate optional app and is omitted in this tighter profile; Family Link and the existing GMS supervision component/role settings remain unchanged. The actual parental-control setup and UI remain subject to device testing. It omits Digital Wellbeing, Google SetupWizard, Google Search/Assistant, Feedback, Exchange, Speech Services, TalkBack, Google Restore, Google calendar/contact sync, the Google Dialer support library and Android Auto stub. Google account sign-in is retained; built-in contact/calendar sync, migration, voice search and the removed accessibility service are not provided. Google Dialer Play Store eligibility may be affected. AOSP alternatives or user-installed applications may provide some of these functions.
 
 Explanation of pinned blobs
 -------------------
 NOTE: All arch specific blobs not specifically explained here are pinned for the sake of being able to extract independently of the architecture of the source device.
-
-AndroidMigratePrebuilt.apk
-- This is from a marlin factory image to avoid crashes with the one found in the walleye factory images.
 
 PrebuiltGmsCore.apk
 - This is a nodpi apk so that it works properly on all devices and updates to the appropriate one. This is generally from APKMirror and is not usually updated between major version updates.
@@ -44,9 +41,6 @@ Setup flow
 
 default-permissions.xml and privapp-permissions-google.xml
 - These do not always contain all the necessary permissions for apks which are not from the corresponding factory image, so they must be modified to avoid permission related crashes.
-
-libjni_latinimegoogle.so
-- This lib is no longer included in Google system images and is required for swype typing with AOSP LatinIME.
 
 Thanks and Credits
 -------------------

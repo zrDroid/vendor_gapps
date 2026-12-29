@@ -10,9 +10,6 @@
         <item>com.google.android.gms</item>
     </string-array>
 
-    <!-- The name of the package that will hold the wellbeing role. -->
-    <string name="config_systemWellbeing" translatable="false">com.google.android.apps.wellbeing</string>
-
     <!-- The name of the package that will hold the game service role. -->
     <string name="config_systemGameService" translatable="false">com.google.android.gms</string>
 
@@ -29,7 +26,7 @@
     <string name="config_persistentDataPackageName" translatable="false">com.google.android.gms</string>
 
     <!-- Colon separated list of package names that should be granted DND access -->
-    <string name="config_defaultDndAccessPackages" translatable="false">com.google.android.gms:com.google.android.apps.wellbeing</string>
+    <string name="config_defaultDndAccessPackages" translatable="false">com.google.android.gms</string>
 
     <!-- An array of packages that can make sound on the ringer stream in priority-only DND
      mode -->
@@ -40,15 +37,6 @@
         <item>android</item>
         <item>com.android.systemui</item>
     </string-array>
-
-    <!-- The package name for the default wellbeing app.
-         This package must be trusted, as it has the permissions to control other applications
-         on the device.
-         Example: "com.android.wellbeing"
-
-         Note: This config is deprecated, please use config_systemWellbeing instead.
-     -->
-    <string name="config_defaultWellbeingPackage" translatable="false">com.google.android.apps.wellbeing</string>
 
     <!-- The component name, flattened to a string, for the system's credential manager
       hybrid service. This service allows credential retrieval and storage from, and to
@@ -95,11 +83,6 @@
 
     <!-- The package name of the default system supervision package. -->
     <string name="config_systemSupervision" translatable="false">com.google.android.gms.supervision</string>
-
-    <!-- Names of packages that should not be suspended when personal use is blocked by policy. -->
-    <string-array name="config_packagesExemptFromSuspension" translatable="false">
-        <item>com.google.android.apps.wellbeing</item>
-    </string-array>
 
     <!-- Certificate digests for trusted apps that will be allowed to obtain the knownSigner
          SET_DEFAULT_ACCOUNT_FOR_CONTACTS permissions. The digest should be computed over the DER

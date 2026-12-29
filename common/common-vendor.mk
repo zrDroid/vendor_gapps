@@ -20,12 +20,6 @@ PRODUCT_PACKAGES += \
     gapps.rc \
     sysconfig-mtg.xml
 
-ifeq ($(TARGET_IS_GROUPER),)
-PRODUCT_PACKAGES += \
-    Wellbeing \
-    wellbeing.xml
-endif
-
 PRODUCT_SOONG_NAMESPACES += \
     vendor/gapps/overlay
 
