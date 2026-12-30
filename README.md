@@ -19,10 +19,11 @@ Standalone flashable GApps ZIPs, recovery installation scripts and their build/C
 | AndroidAutoStub | com.google.android.projection.gearhead | 1.2.566220-stub |
 | FDroid | org.fdroid.fdroid | 2.0.3 (2000053) |
 | DeviceIntelligenceNetworkPrebuiltAstrea (ARM64 only) | com.google.android.as.oss | 1.0.release.926574288 (137423) |
+| DevicePersonalizationAiAiPrebuiltPixel2026 (ARM64 only) | com.google.android.as | C.4.playstore.pixel11.940155965 (16911941) |
 
 All previously selected Google binaries and their split parts are unchanged from the
-17.0 base. Private Compute Services is an additional ARM64 system APK from
-the crDroid Official NikGapps Android 17 release. The Android Auto stub is not the full Android Auto application;
+17.0 base. Private Compute Services and Android System Intelligence are
+additional ARM64 system APKs from the crDroid Official NikGapps Android 17 release. The Android Auto stub is not the full Android Auto application;
 its normal Play Store update path remains available. Google Calendar and
 Contacts Sync Adapters, Speech Services, TalkBack, Google Restore,
 Google SetupWizard, Velvet/VelvetTitan, Feedback and Exchange are excluded.
@@ -74,9 +75,46 @@ unchanged. No additional AICore, Google Search or other app is included.
 The upstream archive is a provenance reference, not a redistribution license
 for proprietary Google binaries.
 
-**Acceptance:** this commit contains PCS only; test boot, system_server and
-package-manager stability, PCS initialization and existing Google features
-before proceeding to ASI. No ROM build or device test is claimed here.
+**Acceptance:** test the preceding PCS-only commit first: boot, system_server
+and package-manager stability, PCS initialization and existing Google features.
+
+### Android System Intelligence (ARM64)
+
+[Exact ASI registry artifact](https://gitlab.com/api/v4/projects/85036487/packages/generic/nikgapps-device_personalization_services/16911941-arm64-v8a-873ca8dcef18/device_personalization_services.zip),
+SHA-256 `671d50b418c3ce6bd84e133539f8ae359f116cc7b392e36bf7390aff69efd199`.
+It is byte-identical to the ASI package inside the same crDroid Official
+NikGapps release used for PCS. Original APK SHA-256
+`aa9354ca309761167c977a34f18389079d159ff1ca8b6d7cc6e4cf79d7ba42e3`;
+Google signer SHA-256
+`3af39ab967aaa5d279e49b5f769cb66e40799838bc8799343ee57ae435d2455b`.
+Signature v3 verifies on API 37. The single APK requires API 37 and contains
+20 ARM64 native libraries with ordinary Android NDK dependencies.
+Optional Pixel/Tensor libraries are not supplied or spoofed.
+The original APK exceeds GitHub's 100 MiB file limit, so the existing
+`split.sh` and generated concatenation rule retain its exact bytes and
+signature. These are storage chunks of one APK, not Android APK splits.
+
+The upstream [SystemIntelligenceConfigOverlay](https://github.com/crdroidandroid/android_vendor_addons/blob/66876255a06dfc66c8f210f1e869514c6c9056b1/rro_overlays/SystemIntelligenceConfigOverlay/res/values/config.xml)
+references 15 ASI components; all 15 exist in this variant's manifest.
+The existing product overlay, roles, associations and four native
+textclassifier models are retained without copying NikGapps overrides.
+The ARM64 permission XML adds only 33 requested framework permissions
+requiring a privileged allowlist. No privileges or resources in the existing
+ARM/common modules are modified.
+
+**Acceptance:** after PCS-only boot passes, test the full ASI + PCS commit on
+Spacewar, then Land and Sweet. Check boot, package-manager and system_server
+logs, native service bindings, supported ASI features, PCS interaction and
+existing GApps functions. The Pixel 2026 experience feature may affect
+Play Store update eligibility; no feature spoof or update guarantee is made.
+Now Playing's on-demand music recognition reference in crDroid targets
+Google Search, which is deliberately not included. Other Pixel-specific
+features may remain unavailable without their hardware or dependencies.
+The previous ASI/PCS trial (#13) bootlooped; the absence of its failing
+boot log prevents a definitive root-cause attribution. This matched
+original APK pair avoids its manually assembled split bundle and incomplete
+ASI overlay mapping, but runtime acceptance remains required.
+No ROM build or device test is claimed here.
 
 ## F-Droid
 

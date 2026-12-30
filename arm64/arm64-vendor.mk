@@ -6,6 +6,7 @@ PRODUCT_SOONG_NAMESPACES += \
 
 PRODUCT_PACKAGES += \
     DeviceIntelligenceNetworkPrebuiltAstrea \
+    DevicePersonalizationAiAiPrebuiltPixel2026 \
     FamilyLinkParentalControls \
     Phonesky \
     com.google.android.gmssystem.prodvic \
