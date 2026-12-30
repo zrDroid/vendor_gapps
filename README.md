@@ -6,7 +6,7 @@ crDroid 17.0 manifest, vendor/addons, native LineageSetupWizard and the
 existing zrDroid buildbot. This repository supports **inline ROM integration only**.
 Standalone flashable GApps ZIPs, recovery installation scripts and their build/CI tooling are not provided.
 
-## Package selection (ARM and ARM64)
+## Package selection (ARM and ARM64; intelligence modules ARM64 only)
 
 | Module | Package | Version |
 | --- | --- | --- |
@@ -18,9 +18,11 @@ Standalone flashable GApps ZIPs, recovery installation scripts and their build/C
 | Wellbeing | com.google.android.apps.wellbeing | 1.43.912539612 |
 | AndroidAutoStub | com.google.android.projection.gearhead | 1.2.566220-stub |
 | FDroid | org.fdroid.fdroid | 2.0.3 (2000053) |
+| DeviceIntelligenceNetworkPrebuiltAstrea (ARM64 only) | com.google.android.as.oss | 1.0.release.926574288 (137423) |
 
-All selected Google binaries and their split parts are unchanged from the
-17.0 base. The Android Auto stub is not the full Android Auto application;
+All previously selected Google binaries and their split parts are unchanged from the
+17.0 base. Private Compute Services is an additional ARM64 system APK from
+the crDroid Official NikGapps Android 17 release. The Android Auto stub is not the full Android Auto application;
 its normal Play Store update path remains available. Google Calendar and
 Contacts Sync Adapters, Speech Services, TalkBack, Google Restore,
 Google SetupWizard, Velvet/VelvetTitan, Feedback and Exchange are excluded.
@@ -37,6 +39,44 @@ through `vendor/gapps/arm64/arm64-vendor.mk`. Neither the builder nor the
 device trees need changes. Do not separately inherit GApps in device trees.
 Generate the three sets of BP and Makefiles with `python3 setup-makefiles.py`
 after editing proprietary-file lists.
+
+## Google APK update sources
+
+Prefer the public [NikGapps package registry](https://gitlab.com/nikgapps/nikgapps-package-catalog/-/raw/main/catalog.json)
+and its [release index](https://gitlab.com/nikgapps/nikgapps-package-catalog/-/raw/main/releases/index.json)
+for eligible future Google APK updates. Resolve stable Android 17 / ARM64
+release entries and use the exact catalog artifact URL and SHA-256; verify
+each APK's file hash, Google signing identity, ABI, platform compatibility,
+version, permissions and dependencies against the current ROM before updating.
+Do not install the registry package ZIP or import its recovery scripts,
+overlays, model files or broad permission lists. Continue using the existing
+native generator and presigned APK imports. This is a source-selection policy,
+not automatic updates. Keep existing sources for GMS APEX, Family Link and
+ARM-only variants not supplied by the registry; never downgrade solely for
+uniform sourcing. Keep F-Droid and IzzyOnDroid independently maintained.
+
+### Private Compute Services (ARM64)
+
+Source: [crDroid Official NikGapps Android 17, 2026-11-26](https://sourceforge.net/projects/crdroid/files/gapps/NikGapps-crdroid-official-arm64-17-20261126.zip/download),
+SHA-256 `51e0bc594f8c1b59ca6f721fb92471d7726d9eda33e60e5e501eb17558c90b67`.
+The corresponding registry release is `20261119T183345015544Z-cf43ebdf`.
+[Exact PCS registry artifact](https://gitlab.com/api/v4/projects/85036487/packages/generic/nikgapps-private_compute_services/137423-arm64-v8a-e8b96982c98e/private_compute_services.zip),
+SHA-256 `8ad094f3db25cdc4cfea251a0fec7e331570044c0cb1d9bf36546d81011376bf`.
+The original APK SHA-256 is `c565cb4abed37f1f5d9af52aec79634c052238c600f39fd4d0e6efebab7e54e2`;
+Google signer SHA-256 `071f09456bf1a8e8ad2e808ffe6a0ebc13582a7e6f9aba13e47280ad9a85d833`.
+APK signature v3 verifies on API 37. The single APK contains ARM64 libraries
+and requires API 36 or newer. No mandatory external Pixel/Tensor native
+library or Android APK split is required. Install as a product privileged,
+presigned and preprocessed APK; grant only the five requested framework
+permissions requiring a privileged allowlist, in an ARM64-specific XML.
+Native crDroid addon associations, preinstalled-package rules and roles remain
+unchanged. No additional AICore, Google Search or other app is included.
+The upstream archive is a provenance reference, not a redistribution license
+for proprietary Google binaries.
+
+**Acceptance:** this commit contains PCS only; test boot, system_server and
+package-manager stability, PCS initialization and existing Google features
+before proceeding to ASI. No ROM build or device test is claimed here.
 
 ## F-Droid
 
