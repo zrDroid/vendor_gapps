@@ -79,4 +79,15 @@
             (com.google.android.gms, release version) -->
         <item>F0FD6C5B410F25CB25C3B53346C8972FAE30F8EE7411DF910480AD6B2D60DB83</item>
     </string-array>
+    <!-- The generic OEM ASI variant does not declare these Pixel-specific
+         components. Restore the native framework defaults instead of
+         binding to services absent from the signed APK. -->
+    <string name="config_defaultAmbientContextConsentComponent" translatable="false"></string>
+    <string name="config_defaultAmbientContextDetectionService" translatable="false"></string>
+    <string name="config_defaultFieldClassificationService" translatable="false"></string>
+    <string name="config_defaultRotationResolverService" translatable="false"></string>
+    <string name="config_defaultSearchUiService" translatable="false"></string>
+    <string name="config_defaultSmartspaceService" translatable="false"></string>
+    <string name="config_defaultTranslationService" translatable="false"></string>
+    <string name="config_defaultWallpaperEffectsGenerationService" translatable="false"></string>
 </resources>
