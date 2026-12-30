@@ -74,9 +74,36 @@ unchanged. No additional AICore, Google Search or other app is included.
 The upstream archive is a provenance reference, not a redistribution license
 for proprietary Google binaries.
 
-**Acceptance:** this commit contains PCS only; test boot, system_server and
-package-manager stability, PCS initialization and existing Google features
-before proceeding to ASI. No ROM build or device test is claimed here.
+**Spacewar acceptance (2026-12-30):** The owner confirmed successful boot
+with PCS only after reverting ASI ([#15](https://github.com/zrDroid/vendor_gapps/pull/15)).
+PCS starts normally and remains installed. The captured logs show regular boot
+completion, the product permission XML being read, and no observed PCS crash
+or ANR. Complete PCS feature coverage and Land/Sweet device acceptance remain
+open. Keep PCS and the working Spacewar configuration unchanged.
+
+### Known unresolved issue: Android System Intelligence (ASI)
+
+Both ASI integration attempts resulted in a Spacewar bootloop:
+[#13](https://github.com/zrDroid/vendor_gapps/pull/13) (OEMFull ASI C.10 with PCS)
+and [#14](https://github.com/zrDroid/vendor_gapps/pull/14)
+(NikGapps Pixel ASI C.4 with PCS). The latter ASI commit was reverted by
+[#15](https://github.com/zrDroid/vendor_gapps/pull/15), retaining PCS unchanged;
+working reference `60672ac82fdb045f30aa639749aaaddf11cd1dc7`.
+
+ASI presence is isolated as the trigger, not a proven internal root cause.
+The 33 requested framework privileged permissions and all 15 native crDroid
+ASI service references matched the C.4 manifest; no missing grant or mandatory
+external native library was established. The exact fatal exception has not
+been captured: the supplied live log shows a successful PCS-only reboot and
+the system-server crash/watchdog and system-app crash DropBox queries are empty.
+Rootless USB ADB log capture has been demonstrated on the working build, not
+yet on a failing ASI image.
+
+**Decision:** ASI stays excluded. Do not reintroduce or change APK variants,
+permissions, overlays, framework services or GMS APEX on speculation. Preserve
+the working PCS-only profile. Reopen this investigation only with a specific
+new finding or a fatal boot log and owner approval; no permanent ADB-root or
+permission-enforcement workaround.
 
 ## F-Droid
 
