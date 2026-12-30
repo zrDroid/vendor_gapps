@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ASI-specific, effective resources from NikGapps crDroid Official Android 17. -->
+    <bool name="config_adaptive_sleep_available">true</bool>
+    <bool name="config_systemCaptionsServiceCallsEnabled">true</bool>
+    <string name="config_defaultAssistantAccessComponent" translatable="false">com.google.android.as/com.google.android.apps.miphone.aiai.common.notification.service.AiAiNotificationAssistantService</string>
+    <!-- Preserve Spacewar's existing Glyph listener. Do not pre-authorize unrelated apps. -->
+    <string name="config_defaultListenerAccessPackages" translatable="false">co.aospa.glyph:com.google.android.as</string>
+</resources>

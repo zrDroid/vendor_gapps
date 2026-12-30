@@ -19,10 +19,12 @@ Standalone flashable GApps ZIPs, recovery installation scripts and their build/C
 | AndroidAutoStub | com.google.android.projection.gearhead | 1.2.566220-stub |
 | FDroid | org.fdroid.fdroid | 2.0.3 (2000053) |
 | DeviceIntelligenceNetworkPrebuiltAstrea (ARM64 only) | com.google.android.as.oss | 1.0.release.926574288 (137423) |
+| DevicePersonalizationAiAiPrebuiltPixel2026 (ARM64 only, test pending) | com.google.android.as | C.4.playstore.pixel11.940155965 (16911941) |
 
 All previously selected Google binaries and their split parts are unchanged from the
 17.0 base. Private Compute Services is an additional ARM64 system APK from
-the crDroid Official NikGapps Android 17 release. The Android Auto stub is not the full Android Auto application;
+the crDroid Official NikGapps Android 17 release. ASI is restored for a controlled
+owner-approved test with the same original APK. The Android Auto stub is not the full Android Auto application;
 its normal Play Store update path remains available. Google Calendar and
 Contacts Sync Adapters, Speech Services, TalkBack, Google Restore,
 Google SetupWizard, Velvet/VelvetTitan, Feedback and Exchange are excluded.
@@ -48,9 +50,10 @@ for eligible future Google APK updates. Resolve stable Android 17 / ARM64
 release entries and use the exact catalog artifact URL and SHA-256; verify
 each APK's file hash, Google signing identity, ABI, platform compatibility,
 version, permissions and dependencies against the current ROM before updating.
-Do not install the registry package ZIP or import its recovery scripts,
-overlays, model files or broad permission lists. Continue using the existing
-native generator and presigned APK imports. This is a source-selection policy,
+Do not install registry package ZIPs or import recovery scripts, broad
+permission lists or older model files. Port only verified effective overlay
+resources using native source modules. Continue using the existing native
+generator and presigned APK imports. This is a source-selection policy,
 not automatic updates. Keep existing sources for GMS APEX, Family Link and
 ARM-only variants not supplied by the registry; never downgrade solely for
 uniform sourcing. Keep F-Droid and IzzyOnDroid independently maintained.
@@ -99,11 +102,17 @@ the system-server crash/watchdog and system-app crash DropBox queries are empty.
 Rootless USB ADB log capture has been demonstrated on the working build, not
 yet on a failing ASI image.
 
-**Decision:** ASI stays excluded. Do not reintroduce or change APK variants,
-permissions, overlays, framework services or GMS APEX on speculation. Preserve
-the working PCS-only profile. Reopen this investigation only with a specific
-new finding or a fatal boot log and owner approval; no permanent ADB-root or
-permission-enforcement workaround.
+**Controlled follow-up (2026-12-30):** The owner approved another test based
+on the complete crDroid Official NikGapps reference. Restore the exact C.4 APK
+from #14 and its original 33-entry ASI allowlist, without changing the PCS
+entry or package. Add only the four effective missing NikGapps resources
+through the ARM64-specific native `AsiConfigOverlay`. Keep the native
+crDroid service overlay, DeviceConfig, GMS APEX and textclassifier models
+unchanged. See [ASI integration review](docs/asi-c4-integration-review.md).
+The working PCS-only base is `6edf0389ff9d00dc1eb150ab88c6e41ecd715bdd`;
+revert this test commit if needed. No confirmed bootloop fix, new APK
+variant, FRP/privapp enforcement bypass, or permanent ADB-root workaround.
+No ROM build, flash or runtime acceptance has been performed.
 
 ## F-Droid
 

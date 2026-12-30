@@ -1,0 +1,4 @@
+runtime_resource_overlay {
+    name: "AsiConfigOverlay",
+    product_specific: true,
+}
