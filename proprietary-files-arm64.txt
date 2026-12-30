@@ -1,5 +1,3 @@
 product/apex/com.google.android.gmssystem.prodvic.apex;APPS=PrebuiltGmsCoreVic
 product/priv-app/FamilyLinkParentalControls/FamilyLinkParentalControls.apk;PRESIGNED
 product/priv-app/Phonesky/Phonesky.apk;PRESIGNED
-product/priv-app/DevicePersonalizationServices/DevicePersonalizationServices.apk;PRESIGNED|3b15b7b5e9e71e2f8b8a72861e315133b8d97b20
-product/priv-app/PrivateComputeServices/PrivateComputeServices.apks;PRESIGNED|6c5f6629e1de077e86785b3c94f4bf01820e3e25

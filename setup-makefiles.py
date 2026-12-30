@@ -126,19 +126,6 @@ class android_app_import(SoongPrebuilt):
         return self._to_blueprint(props)
 
 
-class android_app_set(SoongPrebuilt):
-    def to_blueprint(self) -> str:
-        # A native APK set preserves the original signing certificates of
-        # all required Android split APKs. Do not concatenate APK splits.
-        props = {
-            "name": self.name,
-            "set": self.src,
-            "privileged": self.install_path.split("/")[1] == "priv-app",
-        }
-
-        return self._to_blueprint(props)
-
-
 class cc_prebuilt_library_shared(SoongPrebuilt):
     def to_blueprint(self) -> str:
         props = {
@@ -262,7 +249,6 @@ def parse_proprietary_file(target_name: str, line: str) -> SoongPrebuilt:
     for pattern, blob_type in {
         "*.apex": prebuilt_apex,
         "*.apk": android_app_import,
-        "*.apks": android_app_set,
         "*.jar": dex_import,
         "*.so": cc_prebuilt_library_shared,
         "*/etc/*.*": prebuilt_etc,

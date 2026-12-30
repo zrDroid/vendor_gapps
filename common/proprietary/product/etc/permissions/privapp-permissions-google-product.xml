@@ -131,35 +131,4 @@ It allows additional grants on top of privapp-permissions-platform.xml
         <permission name="android.permission.CHANGE_CONFIGURATION"/>
         <permission name="android.permission.READ_PRIVILEGED_PHONE_STATE"/>
     </privapp-permissions>
-    <privapp-permissions package="com.google.android.as">
-        <permission name="android.permission.ACCESS_TEXT_CLASSIFIER_BY_TYPE"/>
-        <permission name="android.permission.CAPTURE_AUDIO_OUTPUT"/>
-        <permission name="android.permission.CAPTURE_MEDIA_OUTPUT"/>
-        <permission name="android.permission.CAPTURE_VOICE_COMMUNICATION_OUTPUT"/>
-        <permission name="android.permission.CONTROL_INCALL_EXPERIENCE"/>
-        <permission name="android.permission.INTERACT_ACROSS_USERS"/>
-        <permission name="android.permission.MODIFY_AUDIO_ROUTING"/>
-        <permission name="android.permission.MODIFY_PHONE_STATE"/>
-        <permission name="android.permission.MONITOR_DEFAULT_SMS_PACKAGE"/>
-        <permission name="android.permission.PACKAGE_USAGE_STATS"/>
-        <permission name="android.permission.PERSONAL_CONTEXT_PUBLISH_HINTS"/>
-        <permission name="android.permission.PERSONAL_CONTEXT_RECEIVE_HINTS"/>
-        <permission name="android.permission.READ_OEM_UNLOCK_STATE"/>
-        <permission name="android.permission.READ_SYSTEM_GRAMMATICAL_GENDER"/>
-        <permission name="android.permission.REQUEST_NOTIFICATION_ASSISTANT_SERVICE"/>
-        <permission name="android.permission.START_ACTIVITIES_FROM_BACKGROUND"/>
-        <permission name="android.permission.SUBSTITUTE_NOTIFICATION_APP_NAME"/>
-        <permission name="android.permission.UPDATE_DEVICE_STATS"/>
-        <permission name="android.permission.USE_ON_DEVICE_INTELLIGENCE"/>
-        <permission name="android.permission.WRITE_SECURE_SETTINGS"/>
-    </privapp-permissions>
-
-    <privapp-permissions package="com.google.android.as.oss">
-        <permission name="android.permission.PERSONAL_CONTEXT_RECEIVE_INSIGHTS"/>
-        <permission name="android.permission.PROVIDE_PRIVATE_COMPUTE_SERVICES"/>
-        <permission name="android.permission.READ_RESTRICTED_STATS"/>
-        <permission name="android.permission.READ_SYSTEM_GRAMMATICAL_GENDER"/>
-        <permission name="android.permission.WRITE_SECURE_SETTINGS"/>
-    </privapp-permissions>
-
 </permissions>
