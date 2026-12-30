@@ -19,6 +19,14 @@ Standalone flashable GApps ZIPs, recovery installation scripts and their build/C
 | AndroidAutoStub | com.google.android.projection.gearhead | 1.2.566220-stub |
 | FDroid | org.fdroid.fdroid | 2.0.3 (2000053) |
 
+### ARM64-only system intelligence
+
+Land, Sweet and Spacewar use ARM64 ROM builds. The ARM64 product also
+includes Android System Intelligence (`com.google.android.as`) and Private
+Compute Services (`com.google.android.as.oss`). The 32-bit ARM package
+list is unchanged. See [component and signature audit](docs/asi-pcs.md).
+
+
 All selected Google binaries and their split parts are unchanged from the
 17.0 base. The Android Auto stub is not the full Android Auto application;
 its normal Play Store update path remains available. Google Calendar and
